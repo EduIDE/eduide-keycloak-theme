@@ -122,9 +122,13 @@ Replace it, and regenerate the favicon from it:
 
 ```bash
 magick -background none theme/eduide/login/resources/img/eduide-logo.svg \
-  -resize 64x64 -define icon:auto-resize=64,48,32,16 \
+  -resize 64x64 -gravity center -extent 64x64 \
+  -define icon:auto-resize=64,48,32,16 \
   theme/eduide/login/resources/img/favicon.ico
 ```
+
+The logo is taller than wide, so `-extent` pads it to a square first; without it the icon comes out squashed.
+Copy the logo to `favicon.svg` as well and give it a square `viewBox` (for the current logo `-128.5 0 964 964`), for the same reason.
 
 The favicon must exist. Under `parent=base` there is no favicon upstream to fall
 back to, so a missing file means a 404 on every page.
